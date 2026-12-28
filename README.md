@@ -134,16 +134,7 @@
 
 「反色（自适应）」配合描边、投影、浮雕，可在不遮挡盖章、编号、有效期的前提下保证水印可见。
 
-## 从源码打包
 
-```bash
-python3 -m pip install pyinstaller pillow pymupdf
-python3 -m PyInstaller --noconfirm --clean \
-  --distpath dist_v13 --workpath build_v13 平铺水印.spec
-./build_dmg.sh dist_v13/平铺水印.app 1.3
-```
-
-`build_dmg.sh` 会用 `hdiutil` 生成带 Applications 替身的 UDBZ 压缩 DMG 并校验。实测：UDBZ 41 MB < UDZO 46 MB < UDRO 93 MB；UPX 5.2.1 对 arm64 Mach-O 无压缩效果，spec 中已关闭。
 
 ## 隐私说明
 
